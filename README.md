@@ -55,5 +55,3 @@ npm run dev
 ```
 
 Open **http://localhost:5173**. The backend listens on http://localhost:5000.
-
-To move the project and its database to another computer, see [TRANSFER.md](TRANSFER.md).
