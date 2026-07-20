@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/components/categorycombobox.tsx","./src/pages/categoriespage.tsx","./src/pages/categorypage.tsx","./src/pages/newquestionpage.tsx","./src/pages/quizpage.tsx","./src/pages/statspage.tsx","./vite.config.ts"],"version":"5.6.3"}
