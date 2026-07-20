@@ -55,3 +55,24 @@ npm run dev
 ```
 
 Open **http://localhost:5173**. The backend listens on http://localhost:5000.
+
+### Running with Docker Compose
+
+Alternatively, run everything (Postgres, backend, frontend) in containers with
+[docker-compose.yml](docker-compose.yml):
+
+```powershell
+# In the repo root, create a .env file with your Groq key (never commit it — it's already
+# in .gitignore):
+echo "GROQ_API_KEY=gsk_your_key_here" > .env
+
+docker compose up -d --build
+```
+
+The `backend` service reads the key from the `GROQ_API_KEY` environment variable on the host
+(via `.env`) — `dotnet user-secrets` has no effect here, since it's not visible inside a
+container. If `.env` is missing or empty, the backend starts fine but every generation request
+fails with `Groq API returned HTTP 401`.
+
+Open **http://localhost:5173** the same as above. To apply a changed Groq key, recreate the
+backend container: `docker compose up -d backend`.
